@@ -1,0 +1,1991 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yushuu Pvt.Ltd — Monthly Register</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121216'/%3E%3Crect x='9' y='9' width='46' height='46' rx='12' fill='%2334d399'/%3E%3Cpath d='M20 19L32 33L44 19M32 33V46' stroke='%23051c15' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#08080a;
+    --panel:#121216;
+    --panel-2:#16161c;
+    --border:#26262d;
+    --border-soft:#1d1d23;
+    --text:#f2f2f4;
+    --muted:#9b9ba6;
+    --faint:#6f6f7a;
+    --accent:#34d399;
+    --accent-ink:#04231a;
+    --violet:#a78bfa;
+    --amber:#fbbf24;
+    --danger:#f87171;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .bg-glow{
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(700px 420px at 8% -6%, rgba(52,211,153,.10), transparent 60%),
+      radial-gradient(700px 500px at 96% 0%, rgba(167,139,250,.07), transparent 60%),
+      radial-gradient(900px 600px at 50% 110%, rgba(52,211,153,.04), transparent 60%);
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+  .hidden{display:none !important}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+  /* Header */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 0 20px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px;min-width:0}
+  .mark{
+    width:46px;height:46px;border-radius:13px;flex:none;
+    display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.02em;
+    color:var(--accent-ink);
+    background:linear-gradient(150deg,#6ee7b7,#34d399 55%,#10b981);
+    box-shadow:0 8px 24px rgba(52,211,153,.20);
+    overflow:hidden;
+  }
+  .mark svg{width:100%;height:100%;display:block}
+  .brand h1{font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em}
+  .brand p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+  .top-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+  /* Tabs */
+  .tabs{
+    display:inline-flex;gap:4px;background:#101014;border:1px solid var(--border);
+    border-radius:13px;padding:4px;margin-bottom:22px;max-width:100%;overflow-x:auto;
+  }
+  .tab{
+    appearance:none;border:none;background:transparent;color:var(--muted);font:inherit;
+    font-weight:600;font-size:13.5px;padding:9px 16px;border-radius:9px;cursor:pointer;
+    white-space:nowrap;transition:background .15s,color .15s;
+  }
+  .tab:hover{color:var(--text)}
+  .tab.active{background:var(--accent);color:var(--accent-ink)}
+
+  /* Buttons */
+  .btn{
+    appearance:none;border:1px solid var(--border);background:var(--panel-2);color:var(--text);
+    font:inherit;font-weight:600;font-size:13.5px;height:40px;padding:0 16px;border-radius:11px;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+    transition:background .15s,border-color .15s,transform .05s,color .15s;
+    white-space:nowrap;
+  }
+  .btn:hover{border-color:#3a3a44;background:#1b1b22}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn.primary:hover{background:#4ade80;border-color:#4ade80}
+  .btn.ghost{background:transparent}
+  .btn.small{height:34px;padding:0 12px;font-size:12.5px;border-radius:9px}
+  .btn.danger{background:transparent;border-color:rgba(248,113,113,.35);color:var(--danger)}
+  .btn.danger:hover{background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.6)}
+  .btn.link{background:transparent;border:none;color:var(--muted);height:auto;padding:4px 6px;font-size:12.5px}
+  .btn.link:hover{color:var(--text);background:transparent}
+  .btn svg{width:15px;height:15px;flex:none}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:22px}
+  .stat{
+    background:linear-gradient(180deg,#15151a,#101014);
+    border:1px solid var(--border);border-radius:var(--radius);
+    padding:16px 18px;min-width:0;
+  }
+  .stat.highlight{
+    border-color:rgba(52,211,153,.28);
+    background:
+      radial-gradient(320px 130px at 100% 0%, rgba(52,211,153,.10), transparent 70%),
+      linear-gradient(180deg,#141a17,#101014);
+  }
+  .stat-label{
+    display:flex;align-items:center;gap:7px;
+    font-size:10.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 7px;
+  }
+  .stat-value{
+    margin:0;font-size:clamp(19px,1.9vw,24px);font-weight:750;letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .stat.highlight .stat-value{font-size:clamp(21px,2.15vw,27px);color:#d9fbe9}
+  .stat-sub{margin:4px 0 0;font-size:12px;color:var(--faint)}
+  .dot{width:7px;height:7px;border-radius:50%;flex:none}
+  .dot-emerald{background:var(--accent)}
+  .dot-violet{background:var(--violet)}
+  .dot-amber{background:var(--amber)}
+  .dot-gray{background:#8b8b96}
+
+  /* Cards */
+  .card{
+    background:linear-gradient(180deg,#131317,#0f0f12);
+    border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:0 18px 50px rgba(0,0,0,.25);
+    overflow:hidden;
+  }
+  .card + .card{margin-top:22px}
+  .card-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:18px 22px 0;
+  }
+  .card-head h2{font-size:15px;font-weight:700;margin:0;letter-spacing:-.01em}
+  .muted-note{color:var(--faint);font-weight:600;font-size:11px;letter-spacing:.05em;margin-left:8px;text-transform:uppercase}
+  .count-badge{
+    display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:20px;padding:0 7px;
+    border-radius:999px;background:#1c1c23;border:1px solid var(--border);
+    color:var(--muted);font-size:11.5px;font-weight:600;vertical-align:1px;margin-left:6px;
+  }
+
+  /* Entry forms */
+  .form-card{padding-bottom:20px}
+  .entry-form{
+    display:grid;grid-template-columns:minmax(220px,2.1fr) minmax(140px,1fr) minmax(150px,1fr) minmax(150px,1fr) auto;
+    gap:14px;align-items:end;padding:16px 22px 0;
+  }
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field label{font-size:11.5px;font-weight:600;letter-spacing:.03em;color:var(--muted)}
+  .field input,.field select{
+    appearance:none;width:100%;height:44px;padding:0 13px;
+    background:#0c0c0f;border:1px solid var(--border);border-radius:11px;
+    color:var(--text);font:inherit;font-size:14.5px;outline:none;
+    transition:border-color .15s,box-shadow .15s,background .15s;
+  }
+  .field input[type="date"]{color-scheme:dark}
+  .field select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239b9ba6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 13px center;padding-right:34px;cursor:pointer;
+  }
+  .field input::placeholder{color:#55555f}
+  .field input:focus,.field select:focus{border-color:rgba(52,211,153,.65);box-shadow:0 0 0 3px rgba(52,211,153,.13);background:#0e0e12}
+  .field input[type="month"]{color-scheme:dark;min-width:0}
+  .field .submit-btn{width:auto;white-space:nowrap}
+  @media (max-width:960px){
+    .entry-form{grid-template-columns:1fr 1fr}
+    .field.grow{grid-column:1 / -1}
+    .field .submit-btn{width:100%}
+  }
+  @media (max-width:560px){
+    .entry-form{grid-template-columns:1fr;padding:14px 16px 0}
+    .card-head{padding:16px 16px 0}
+  }
+
+  /* Sales form */
+  .sale-form{
+    display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:14px;align-items:end;padding:16px 22px 0;
+  }
+  .sale-form .span2{grid-column:span 2}
+  .sale-form .submit-btn{width:100%}
+  @media (max-width:1080px){
+    .sale-form{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .sale-form{grid-template-columns:1fr 1fr}
+    .sale-form .span2{grid-column:span 2}
+  }
+  @media (max-width:560px){
+    .sale-form{grid-template-columns:1fr;padding:14px 16px 0}
+    .sale-form .span2{grid-column:span 1}
+  }
+
+  /* Toolbar */
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:16px 22px}
+  .search-wrap{position:relative;flex:1;min-width:210px}
+  .search-wrap svg{
+    position:absolute;left:13px;top:50%;transform:translateY(-50%);
+    width:16px;height:16px;color:var(--faint);pointer-events:none;
+  }
+  .search-wrap input{
+    width:100%;height:40px;padding:0 14px 0 38px;
+    background:#0c0c0f;border:1px solid var(--border);border-radius:10px;
+    color:var(--text);font:inherit;font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  .search-wrap input::placeholder{color:#55555f}
+  .search-wrap input:focus{border-color:rgba(52,211,153,.55);box-shadow:0 0 0 3px rgba(52,211,153,.10)}
+  .toolbar select{
+    appearance:none;height:40px;padding:0 32px 0 12px;
+    background:#0c0c0f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239b9ba6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
+    border:1px solid var(--border);border-radius:10px;color:var(--text);
+    font:inherit;font-size:13.5px;outline:none;cursor:pointer;transition:border-color .15s;
+  }
+  .toolbar select:focus{border-color:rgba(52,211,153,.55)}
+  @media (max-width:560px){
+    .toolbar{padding:14px 16px}
+    .toolbar .btn.primary{width:100%}
+    .toolbar select{flex:1;min-width:130px}
+  }
+
+  /* Table */
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:660px}
+  thead th{
+    text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--faint);padding:10px 22px;border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);
+    background:#101014;white-space:nowrap;
+  }
+  thead th.num{text-align:right}
+  th.sortable{cursor:pointer;user-select:none}
+  th.sortable:hover{color:var(--muted)}
+  th.sorted-asc::after{content:" ▲";color:var(--accent);font-size:9px}
+  th.sorted-desc::after{content:" ▼";color:var(--accent);font-size:9px}
+  tbody td{padding:13px 22px;border-bottom:1px solid var(--border-soft);vertical-align:middle;font-size:14px}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#15151b}
+  td.company{font-weight:600;max-width:340px;overflow-wrap:anywhere}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+  td.month-cell{color:var(--muted);white-space:nowrap;font-size:13.5px}
+  .actions-col{width:96px}
+  .row-actions{display:flex;gap:4px;justify-content:flex-end}
+  .icon-btn{
+    width:32px;height:32px;border-radius:8px;border:1px solid transparent;background:transparent;
+    color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:all .15s;
+  }
+  .icon-btn:hover{background:#1e1e26;border-color:var(--border);color:var(--text)}
+  .icon-btn.del:hover{color:var(--danger);border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.08)}
+  .icon-btn svg{width:15px;height:15px}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;
+    font-size:12px;font-weight:600;border:1px solid transparent;white-space:nowrap;
+  }
+  .owner-emerald{color:#6ee7b7;background:rgba(52,211,153,.09);border-color:rgba(52,211,153,.22)}
+  .owner-violet{color:#c4b5fd;background:rgba(167,139,250,.09);border-color:rgba(167,139,250,.22)}
+  .owner-amber{color:#fcd34d;background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.20)}
+  .owner-gray{color:#c7c7d2;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.10)}
+  .pay-bank{color:#6ee7b7;background:rgba(52,211,153,.09);border-color:rgba(52,211,153,.22)}
+  .pay-cash{color:#fcd34d;background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.20)}
+  .pay-cheque{color:#93c5fd;background:rgba(96,165,250,.09);border-color:rgba(96,165,250,.22)}
+  .pay-khalti{color:#c4b5fd;background:rgba(167,139,250,.09);border-color:rgba(167,139,250,.22)}
+  .pay-esewa{color:#5eead4;background:rgba(45,212,191,.09);border-color:rgba(45,212,191,.22)}
+  .pay-other{color:#c7c7d2;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.10)}
+  .badge-cancel{
+    display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;
+    font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:1px;
+    color:#fca5a5;background:rgba(248,113,113,.10);border:1px solid rgba(248,113,113,.28);
+  }
+  tr.is-cancelled td{opacity:.62}
+  .table-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:13px 22px;border-top:1px solid var(--border-soft);color:var(--faint);font-size:12.5px;
+  }
+  .table-foot strong{color:var(--text);font-variant-numeric:tabular-nums;font-weight:700}
+  .empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:56px 20px;text-align:center}
+  .empty-icon{width:44px;height:44px;border-radius:12px;background:#1a1a21;border:1px solid var(--border);display:grid;place-items:center;color:var(--faint)}
+  .empty-icon svg{width:20px;height:20px}
+  .empty h3{margin:4px 0 0;font-size:14.5px}
+  .empty p{margin:0;color:var(--faint);font-size:13px}
+
+  /* Sales-specific */
+  #salesTable{min-width:980px}
+  .s-party{font-weight:600;max-width:300px;overflow-wrap:anywhere}
+  .s-month,.s-invoice,.s-date{white-space:nowrap;color:var(--muted);font-size:13.5px}
+  .s-invoice{color:var(--text);font-variant-numeric:tabular-nums}
+  .s-date{color:var(--muted)}
+  .s-total{font-weight:700}
+  .s-mobile-meta,.s-mobile-amounts{display:none}
+  .summary-table{min-width:640px}
+  .summary-table tbody td{padding:10px 22px;font-size:13.5px}
+  .summary-row{cursor:pointer}
+  .summary-row:focus-visible{outline:2px solid rgba(52,211,153,.5);outline-offset:-2px}
+  .summary-row.is-selected td{background:rgba(52,211,153,.06)}
+  .summary-row.is-selected .sum-month{color:#6ee7b7}
+  .sum-month{font-weight:600;white-space:nowrap}
+  .summary-total td{
+    font-weight:700;color:var(--text);background:#101014;
+    border-top:1px solid var(--border);border-bottom:none;
+  }
+  .summary-note{margin:0;padding:10px 22px 16px;color:var(--faint);font-size:11.5px}
+  .empty-month{color:var(--faint)}
+
+  @media (max-width:640px){
+    .table-wrap{overflow:visible}
+
+    #recordsTable,#salesTable{min-width:0;display:block}
+    #recordsTable thead,#salesTable thead{display:none}
+    #recordsTable tbody,#salesTable tbody{display:block}
+
+    #recordsTable tr{
+      display:grid;grid-template-columns:minmax(0,1fr) auto;
+      grid-template-areas:"co amt" "meta act";
+      gap:8px 12px;padding:14px 16px;border-bottom:1px solid var(--border-soft);
+    }
+    #recordsTable tr:last-child{border-bottom:none}
+    #recordsTable td{border:none;padding:0}
+    #recordsTable td.company{grid-area:co;font-size:14.5px}
+    #recordsTable td.company::after{
+      content:attr(data-month);display:block;margin-top:4px;
+      color:var(--faint);font-size:11.5px;font-weight:500;
+    }
+    #recordsTable td.num{grid-area:amt;align-self:start;font-size:14.5px;padding-top:1px}
+    #recordsTable td:nth-child(2){grid-area:meta;align-self:center}
+    #recordsTable td.month-cell{display:none}
+    #recordsTable td:last-child{grid-area:act;align-self:center}
+    .row-actions{justify-content:flex-end}
+    .icon-btn{width:30px;height:30px}
+    .table-foot{padding:12px 16px}
+    .empty{padding:40px 16px}
+
+    #salesTable tr{
+      display:grid;grid-template-columns:minmax(0,1fr) auto;
+      grid-template-areas:"party total" "pay actions";
+      gap:8px 12px;padding:14px 16px;border-bottom:1px solid var(--border-soft);
+    }
+    #salesTable tr:last-child{border-bottom:none}
+    #salesTable td{border:none;padding:0}
+    #salesTable .s-month,#salesTable .s-invoice,#salesTable .s-date,#salesTable .s-base,#salesTable .s-vat{display:none}
+    #salesTable .s-party{grid-area:party;max-width:none}
+    #salesTable .s-total{grid-area:total;align-self:start;padding-top:1px}
+    #salesTable .s-pay{grid-area:pay;align-self:center}
+    #salesTable .s-actions{grid-area:actions;align-self:center;justify-self:end}
+    .s-mobile-meta{display:block;margin-top:4px;color:var(--faint);font-size:11.5px;white-space:normal}
+    .s-mobile-amounts{display:block;margin-top:2px;color:var(--muted);font-size:11.5px}
+    .summary-table tbody td{padding:9px 14px}
+    .summary-table thead th{padding:8px 14px}
+    .summary-note{padding:8px 14px 14px}
+  }
+
+  @media (max-width:460px){
+    .stats{grid-template-columns:1fr}
+  }
+
+  .sum-detail{display:none}
+  @media (max-width:560px){
+    .summary-table{min-width:0;display:block}
+    .summary-table thead{display:none}
+    .summary-table tbody{display:block}
+    .summary-row{
+      display:grid;grid-template-columns:minmax(0,1fr) auto;
+      align-items:center;gap:6px 14px;padding:10px 16px;
+      border-bottom:1px solid var(--border-soft);
+    }
+    .summary-row td{padding:0;border:none}
+    .summary-row td:nth-child(2),.summary-row td:nth-child(3),.summary-row td:nth-child(4){display:none}
+    .summary-row td:nth-child(5){grid-column:2;grid-row:1;font-weight:700;color:var(--text);text-align:right}
+    .summary-row .sum-month{grid-column:1;grid-row:1}
+    .sum-detail{display:block;margin-top:2px;font-size:11px;font-weight:500;color:var(--faint);white-space:normal}
+    .summary-total{
+      display:grid;grid-template-columns:minmax(0,1fr) auto;
+      align-items:center;padding:11px 16px;border-top:1px solid var(--border);
+    }
+    .summary-total td{padding:0;border:none;background:transparent}
+    .summary-total td:nth-child(2),.summary-total td:nth-child(3),.summary-total td:nth-child(4){display:none}
+    .summary-total td:nth-child(5){text-align:right}
+  }
+
+  /* Footer */
+  footer{margin-top:26px;border-top:1px solid var(--border-soft);padding:20px 0 38px}
+  .foot-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .foot-note{margin:0;color:var(--faint);font-size:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .lock{display:inline-flex;align-items:center;gap:5px;color:var(--muted)}
+  .foot-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
+    display:flex;align-items:center;gap:14px;
+    background:#17171d;border:1px solid #32323c;border-radius:12px;
+    padding:11px 16px;box-shadow:0 18px 50px rgba(0,0,0,.5);
+    font-size:13.5px;color:var(--text);z-index:50;
+    opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
+    max-width:calc(100vw - 32px);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .toast-action{
+    background:transparent;border:none;color:var(--accent);font:inherit;font-weight:700;
+    font-size:13px;cursor:pointer;padding:2px 4px;border-radius:6px;
+  }
+  .toast-action:hover{background:rgba(52,211,153,.10)}
+
+  /* Print */
+  @media print{
+    @page{margin:12mm}
+    .bg-glow,.top-actions,.tabs,.form-card,.toolbar,.row-actions,.actions-col,.count-badge,footer,.toast{display:none !important}
+    tbody tr{break-inside:avoid}
+    tr,td,th{page-break-inside:avoid}
+    body{background:#fff;color:#111}
+    .wrap{max-width:none;padding:0}
+    .topbar{padding:0 0 14px}
+    .brand p{color:#555}
+    .card,.stat{background:#fff;border-color:#d9d9d9;box-shadow:none}
+    .stat.highlight{background:#fff !important;border-color:#d9d9d9 !important}
+    .stats{grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+    .stat-value,.stat.highlight .stat-value{color:#111;font-size:18px}
+    .stat-label,.stat-sub{color:#666}
+    thead th{background:#f2f2f2;color:#444;border-color:#ddd;padding:8px 10px}
+    tbody td{color:#111;border-color:#e4e4e4;padding:8px 10px}
+    tbody tr:hover{background:transparent}
+    .table-foot{color:#444;border-color:#ddd;padding:8px 10px}
+    .table-foot strong{color:#111}
+    .pill{color:#111 !important;background:#f4f4f4 !important;border-color:#ddd !important}
+    .badge-cancel{color:#111 !important;background:#f4f4f4 !important;border-color:#ddd !important}
+    .card + .card{margin-top:14px}
+    #recordsTable,#salesTable{min-width:0 !important;width:100%}
+    #salesTable thead th,#salesTable tbody td{font-size:10px;padding:6px 6px}
+    #salesTable td.s-actions,#recordsTable td:last-child{display:none !important}
+    .card-head .btn{display:none !important}
+    .summary-row.is-selected td,.summary-total td{background:#f2f2f2 !important;color:#111}
+    .summary-table thead th{display:table-cell}
+    .summary-note{color:#555}
+    .s-mobile-meta,.s-mobile-amounts{display:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <defs>
+            <linearGradient id="yushuuMark" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8bf0c6"/>
+              <stop offset=".55" stop-color="#34d399"/>
+              <stop offset="1" stop-color="#0ea472"/>
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="12" fill="url(#yushuuMark)"/>
+          <path d="M14 13.5 24 26l10-12.5M24 26v10" stroke="#04231a" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Company Amounts</h1>
+        <p>Yushuu Pvt. Ltd · monthly register</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn ghost small" id="btnPrint" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+        Print
+      </button>
+      <button class="btn ghost small" id="btnBackup" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        Backup
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Registers">
+    <button class="tab active" id="tabAmounts" data-panel="amounts" role="tab" aria-selected="true" type="button">Amounts by owner</button>
+    <button class="tab" id="tabSales" data-panel="sales" role="tab" aria-selected="false" type="button">Sales · 2083/84</button>
+  </nav>
+
+  <main>
+    <section id="panelAmounts" class="panel" role="tabpanel" aria-labelledby="tabAmounts">
+      <section class="stats" id="stats" aria-label="Summary"></section>
+
+      <section class="card form-card" aria-label="Add or edit a record">
+        <div class="card-head">
+          <h2 id="formTitle">Record an amount</h2>
+          <button class="btn link hidden" id="btnCancelEdit" type="button">Cancel edit</button>
+        </div>
+        <form class="entry-form" id="entryForm" autocomplete="off" novalidate>
+          <div class="field grow">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" list="companyList" maxlength="120" placeholder="e.g. Himalayan French Cheese" required>
+          </div>
+          <div class="field">
+            <label for="amount">Amount (NPR)</label>
+            <input id="amount" name="amount" type="text" inputmode="decimal" placeholder="0.00" required>
+          </div>
+          <div class="field">
+            <label for="owner">Owner</label>
+            <select id="owner" name="owner"></select>
+            <input id="ownerCustom" class="hidden" type="text" maxlength="60" placeholder="Owner name" aria-label="Custom owner name">
+          </div>
+          <div class="field">
+            <label for="month">Month</label>
+            <input id="month" name="month" type="month" required>
+          </div>
+          <div class="field">
+            <button type="submit" class="btn primary submit-btn" id="btnSave">Add record</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-label="Records">
+        <div class="card-head">
+          <h2>Records <span class="count-badge" id="showing">0</span></h2>
+        </div>
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg>
+            <input id="search" type="search" placeholder="Search company or owner…" aria-label="Search records">
+          </div>
+          <select id="filterOwner" aria-label="Filter by owner"></select>
+          <select id="filterMonth" aria-label="Filter by month"></select>
+          <button class="btn primary" id="btnExportCsv" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            Export CSV
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table id="recordsTable">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="company" scope="col">Company</th>
+                <th class="sortable" data-sort="owner" scope="col">Owner</th>
+                <th class="sortable num" data-sort="amount" scope="col">Amount (NPR)</th>
+                <th class="sortable" data-sort="month" scope="col">Month</th>
+                <th class="actions-col" scope="col"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+          <div class="empty hidden" id="emptyState">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>
+            </div>
+            <h3>No records match</h3>
+            <p>Try a different search, owner or month — or add a new record above.</p>
+          </div>
+        </div>
+        <div class="table-foot" id="tableFoot"></div>
+      </section>
+    </section>
+
+    <section id="panelSales" class="panel hidden" role="tabpanel" aria-labelledby="tabSales">
+      <section class="stats" id="salesStats" aria-label="Sales summary"></section>
+
+      <section class="card form-card" aria-label="Record a sale">
+        <div class="card-head">
+          <h2 id="saleFormTitle">Record a sale</h2>
+          <button class="btn link hidden" id="btnCancelSale" type="button">Cancel edit</button>
+        </div>
+        <form class="sale-form" id="saleForm" autocomplete="off" novalidate>
+          <div class="field span2">
+            <label for="sParty">Party name</label>
+            <input id="sParty" type="text" list="partyList" maxlength="140" placeholder="e.g. Himalayan French Cheese" required>
+          </div>
+          <div class="field">
+            <label for="sInvoice">Invoice no.</label>
+            <input id="sInvoice" type="text" maxlength="30" placeholder="e.g. 38">
+          </div>
+          <div class="field">
+            <label for="sDate">Date (AD)</label>
+            <input id="sDate" type="date">
+          </div>
+          <div class="field">
+            <label for="sMonth">Nepali month</label>
+            <select id="sMonth"></select>
+          </div>
+          <div class="field">
+            <label for="sPayment">Payment</label>
+            <select id="sPayment"></select>
+          </div>
+          <div class="field">
+            <label for="sStatus">Status</label>
+            <select id="sStatus">
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="field span2">
+            <label for="sVatNo">VAT no.</label>
+            <input id="sVatNo" type="text" inputmode="numeric" maxlength="20" placeholder="Optional">
+          </div>
+          <div class="field">
+            <label for="sBase">Without VAT (NPR)</label>
+            <input id="sBase" type="text" inputmode="decimal" placeholder="0.00">
+          </div>
+          <div class="field">
+            <label for="sVat">VAT (13%)</label>
+            <input id="sVat" type="text" inputmode="decimal" placeholder="0.00">
+          </div>
+          <div class="field">
+            <label for="sTotal">Total (NPR)</label>
+            <input id="sTotal" type="text" inputmode="decimal" placeholder="0.00">
+          </div>
+          <div class="field span2">
+            <label for="btnSaveSale">&nbsp;</label>
+            <button type="submit" class="btn primary submit-btn" id="btnSaveSale">Add sale</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-label="Month-wise summary">
+        <div class="card-head">
+          <h2>Month-wise summary <span class="muted-note">FY 2083/84</span></h2>
+          <button class="btn link" id="btnAllMonths" type="button">Show all</button>
+        </div>
+        <div class="table-wrap">
+          <table class="summary-table" id="monthSummary">
+            <thead>
+              <tr>
+                <th scope="col">Nepali month</th>
+                <th class="num" scope="col">Invoices</th>
+                <th class="num" scope="col">Without VAT</th>
+                <th class="num" scope="col">VAT</th>
+                <th class="num" scope="col">Total</th>
+              </tr>
+            </thead>
+            <tbody id="monthSummaryBody"></tbody>
+          </table>
+        </div>
+        <p class="summary-note" id="monthSummaryNote">Click a month to filter the sales list. Cancelled invoices are excluded from totals.</p>
+      </section>
+
+      <section class="card" aria-label="Sales records">
+        <div class="card-head">
+          <h2>Sales <span class="count-badge" id="salesShowing">0</span></h2>
+        </div>
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg>
+            <input id="sSearch" type="search" placeholder="Search party, invoice or VAT no…" aria-label="Search sales">
+          </div>
+          <select id="sFilterMonth" aria-label="Filter by Nepali month"></select>
+          <select id="sFilterPayment" aria-label="Filter by payment"></select>
+          <button class="btn primary" id="btnExportSales" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            Export CSV
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table id="salesTable">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="party" scope="col">Party</th>
+                <th class="sortable" data-sort="month" scope="col">Month</th>
+                <th scope="col">Invoice</th>
+                <th class="sortable" data-sort="date" scope="col">Date</th>
+                <th class="sortable num" data-sort="base" scope="col">Without VAT</th>
+                <th class="sortable num" data-sort="vat" scope="col">VAT</th>
+                <th class="sortable num" data-sort="total" scope="col">Total (NPR)</th>
+                <th scope="col">Payment</th>
+                <th class="actions-col" scope="col"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="salesTbody"></tbody>
+          </table>
+          <div class="empty hidden" id="salesEmpty">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4"/><path d="M12 15V8"/><path d="M16 15v-6"/></svg>
+            </div>
+            <h3>No sales in this view</h3>
+            <p>Pick another Nepali month, clear the filters, or add a sale above.</p>
+          </div>
+        </div>
+        <div class="table-foot" id="salesFoot"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-inner">
+      <p class="foot-note">
+        <span class="lock">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          Saved in this browser
+        </span>
+        <span>·</span>
+        <span>stays on this device, no server</span>
+      </p>
+      <div class="foot-actions">
+        <button class="btn ghost small" id="btnImport" type="button">Restore backup</button>
+        <button class="btn ghost small" id="btnSeed" type="button">Reset to Excel list</button>
+        <button class="btn danger small" id="btnClear" type="button">Clear all</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<datalist id="companyList"></datalist>
+<datalist id="partyList"></datalist>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fileInput" accept="application/json,.json" class="hidden">
+
+<noscript>
+  <div style="max-width:640px;margin:40px auto;padding:20px;border:1px solid #333;border-radius:12px;color:#eee;background:#15151a">
+    This register needs JavaScript enabled to save and show records.
+  </div>
+</noscript>
+
+<script>
+(function(){
+  "use strict";
+
+  var AMOUNTS_KEY = "nhrms.company-amounts.v1";
+  var SALES_KEY = "nhrms.sales.v1";
+  var BASE_OWNERS = ["Anita DD", "Akriti DD", "Yousuf"];
+  var FY = "2083/84";
+  var NEPALI_MONTHS = ["Shrawan", "Bhadra", "Ashoj", "Kartik", "Mangsir", "Poush", "Magh", "Falgun", "Chaitra", "Baisakh", "Jestha", "Ashadh"];
+  var PAYMENTS = ["Bank", "Cash", "Cheque", "Khalti", "eSewa", "Other"];
+
+  var SEED_AMOUNTS = [
+    ["Dekha Herabls", 5481.63, "Anita DD"],
+    ["Ayurpura Ayurveda", 1678.00, "Yousuf"],
+    ["Architectural Design Experts Pvt.", 111.87, "Akriti DD"],
+    ["SOUVENIR SAVING & CREDIT CO-OPERATIVE LTD", 7726.90, "Akriti DD"],
+    ["Gadhimai Enterprises", 474.00, "Akriti DD"],
+    ["Sara Marketing Pvt. Ltd.", 204.00, "Akriti DD"],
+    ["Samrat Exim Pvt. Ltd.", 475.00, "Akriti DD"],
+    ["Green Road (PNDC)", 25425.00, "Anita DD"],
+    ["Factory - Himalayan French Cheese", 1230.57, "Anita DD"],
+    ["Himalayan French Cheese", 1901.79, "Anita DD"],
+    ["Kama Jewels", 4027.32, "Anita DD"],
+    ["House of NEBA", 10739.52, "Anita DD"],
+    ["Shree Om Jewellers", 18794.16, "Anita DD"],
+    ["Sagarmatha Jalabidhyut Co. Ltd", 27967.50, "Anita DD"],
+    ["true meat", 335.00, "Anita DD"],
+    ["emilios pizza", 1789.92, "Anita DD"],
+    ["kamal rugs", 91285.92, "Akriti DD"],
+    ["pema rugs", 17451.72, "Akriti DD"],
+    ["marico bakes", 9397.08, "Akriti DD"],
+    ["silverconcept jewellers", 8054.64, "Akriti DD"],
+    ["Nepcol industries", 6623.10, "Anita DD"],
+    ["Arrownet", 20000.00, "Yousuf"]
+  ];
+
+  var SEED_SALES = [
+    ["Bhadra", "S.M.T Construction pvt.ltd", "4", "2026-09-09", "", 19800, 2574, 22374, "Bank"],
+    ["Bhadra", "A.O.P Global consultant pvt.ltd", "6", "2026-08-20", "", 14850, 1930.50, 16780.50, "Cheque"],
+    ["Bhadra", "Nepal Adarsha nirman pvt.ltd", "7", "2026-09-02", "", 44247.79, 5752.21, 50000, "Bank"],
+    ["Bhadra", "Naulo Koseli pvt.ltd", "8", "2026-09-02", "", 780, 101.40, 881.40, "Khalti"],
+    ["Bhadra", "AGK Partners PVT LTD", "29", "2026-09-13", "", 58320, 7581.60, 65901.60, "Bank"],
+    ["Bhadra", "Boddha knowledge pvt.ltd", "9", "2026-04-09", "", 17522.12, 2277.88, 19800, "Cheque"],
+    ["Bhadra", "Boddha knowledge pvt.ltd", "16", "2026-09-04", "", 0, 0, 11200, "Cheque"],
+    ["Bhadra", "Himalayan french cheese", "10", "2026-04-09", "", 3662.83, 476.17, 4139, "Khalti"],
+    ["Bhadra", "Jwala shop and services pvt.ltd", "11", "2026-09-13", "", 17820, 2316.60, 20136.60, "Khalti"],
+    ["Bhadra", "Jana upakar cooperatives", "5", "2026-09-17", "", 18810, 2445.30, 21255.30, "Khalti"],
+    ["Bhadra", "B.P.O Global pvt.ltd", "17", "2026-09-01", "", 1188, 154.44, 1342.44, "Khalti"],
+
+    ["Ashoj", "B.P.O Global pvt.ltd", "3", "2026-09-17", "", 1188, 154.44, 1342.44, "Khalti"],
+    ["Ashoj", "Naulo Koseli pvt.ltd", "18", "2026-09-18", "", 236.61, 30.75, 267.36, "Khalti"],
+    ["Ashoj", "Nepal Code Mantra Pvt.Ltd", "14", "2026-09-22", "", 22572, 2934.36, 25506.36, "Bank"],
+    ["Ashoj", "Suka Reform Pv.Ltd", "13", "2026-09-21", "", 14850, 1930.50, 16780, "Cheque"],
+    ["Ashoj", "Naulo Koseli pvt.ltd", "19", "2026-10-01", "", 4752, 617.76, 5369.76, "Bank"],
+    ["Ashoj", "Himalayan french cheese", "15", "2026-09-27", "", 4257, 553.41, 4810.41, "Khalti"],
+    ["Ashoj", "Nepal rural agriculture limited", "", "2026-10-06", "", 24750, 3217.50, 27967.50, "Bank"],
+    ["Ashoj", "PRO CONSULTING SERVICES NEPAL", "21", "2026-10-06", "", 34189.60, 4444.65, 38634.25, "Cheque"],
+    ["Ashoj", "EAST WEST SEEDS COMPANY", "24", "2026-10-12", "", 14850, 1930.50, 16780.50, "Bank"],
+    ["Ashoj", "mandala foods", "26", "2026-10-14", "", 6000, 780, 6780, "Bank"],
+    ["Ashoj", "Shaurya exim pvt.ltd", "25", "2026-10-14", "", 12870, 1673.10, 14543, "Cash"],
+    ["Ashoj", "pizza world pvt.ltd", "32", "", "", 42000, 5460, 47460, "Cheque"],
+    ["Ashoj", "ayurpura ayurveda pvt.ltd", "27", "", "", 495, 64.35, 559.35, "Bank"],
+    ["Ashoj", "Rural oriented youth movement nepal", "28", "2026-10-14", "", 47787.61, 6212.39, 54000, "Bank"],
+
+    ["Kartik", "New vision saving and credit", "34", "2026-10-28", "603162136", 2520, 327.62, 2847.60, "Bank"],
+    ["Kartik", "Emilios pizza", "36", "2026-10-28", "610232835", 1287, 167.31, 1454.31, "Bank"],
+    ["Kartik", "true meat", "37", "2026-10-28", "623461903", 297, 38.61, 335.61, "Bank"],
+    ["Kartik", "Himalayan french cheese", "38", "2026-10-28", "623461903", 4257, 553.41, 4810.41, "Bank"],
+    ["Kartik", "poultry mart pvt.ltd", "39", "2026-10-28", "609528592", 19008, 2471.04, 21479.04, "Bank"],
+    ["Kartik", "writelion tech pvt.ltd", "40", "2026-10-30", "609934148", 19585.48, 2546.11, 22131.59, "Bank"],
+    ["Kartik", "B.P.O Global pvt.ltd", "41", "2026-11-01", "619721770", 15444, 2007.72, 17451.72, "Bank"],
+    ["Kartik", "Mandala Foods pvt.ltd", "42", "2026-11-01", "623533826", 9900, 1287, 11187, "Bank", "cancelled"],
+    ["Kartik", "Team Sandesh", "43", "2026-11-01", "", 59400, 7722, 67122, "Bank"],
+    ["Kartik", "Jimmal group real state pvt.ltd", "44", "2026-11-01", "", 11880, 1544.40, 13424, "Bank"],
+    ["Kartik", "suvedas pvt.ltd", "45", "2026-11-01", "610502105", 10800, 1404, 12204, "Bank"],
+    ["Kartik", "cubix tech pvt.ltd", "46", "2026-11-01", "610219470", 16200, 2106, 18306, "Bank"],
+    ["Kartik", "Silver concept jewerly", "47", "2026-11-02", "138389257", 495, 64.35, 559.35, "Bank"],
+    ["Kartik", "Beyrouth nepal pvt.ltd", "48", "2026-11-02", "623593596", 2673, 347.49, 3020.49, "Bank"],
+    ["Kartik", "samjhauta Multipurpose cooperative limited", "51", "2026-11-03", "", 14256, 1853.28, 16109.28, "Bank"],
+    ["Kartik", "Rapti Impex pvt.ltd", "52", "2026-11-03", "623555532", 4752, 617.76, 5369.76, "Bank"],
+    ["Kartik", "shree Gaur Nitae Cosmetic pasal", "53", "2026-11-02", "603079780", 8316, 1081.08, 9397.08, "Bank"]
+  ];
+
+  var ICON_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+  var ICON_TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+
+  var $ = function(id){ return document.getElementById(id); };
+  var el = {
+    stats: $("stats"),
+    form: $("entryForm"),
+    formTitle: $("formTitle"),
+    company: $("company"),
+    amount: $("amount"),
+    owner: $("owner"),
+    ownerCustom: $("ownerCustom"),
+    month: $("month"),
+    btnSave: $("btnSave"),
+    btnCancelEdit: $("btnCancelEdit"),
+    search: $("search"),
+    filterOwner: $("filterOwner"),
+    filterMonth: $("filterMonth"),
+    showing: $("showing"),
+    tbody: $("tbody"),
+    emptyState: $("emptyState"),
+    tableFoot: $("tableFoot"),
+    toast: $("toast"),
+    fileInput: $("fileInput"),
+    tabs: Array.prototype.slice.call(document.querySelectorAll(".tab")),
+    panelAmounts: $("panelAmounts"),
+    panelSales: $("panelSales"),
+    companyList: $("companyList"),
+    partyList: $("partyList"),
+    salesStats: $("salesStats"),
+    saleForm: $("saleForm"),
+    saleFormTitle: $("saleFormTitle"),
+    btnCancelSale: $("btnCancelSale"),
+    sParty: $("sParty"),
+    sInvoice: $("sInvoice"),
+    sDate: $("sDate"),
+    sMonth: $("sMonth"),
+    sPayment: $("sPayment"),
+    sStatus: $("sStatus"),
+    sVatNo: $("sVatNo"),
+    sBase: $("sBase"),
+    sVat: $("sVat"),
+    sTotal: $("sTotal"),
+    btnSaveSale: $("btnSaveSale"),
+    sSearch: $("sSearch"),
+    sFilterMonth: $("sFilterMonth"),
+    sFilterPayment: $("sFilterPayment"),
+    salesShowing: $("salesShowing"),
+    salesTbody: $("salesTbody"),
+    salesEmpty: $("salesEmpty"),
+    salesFoot: $("salesFoot"),
+    monthSummaryBody: $("monthSummaryBody"),
+    monthSummaryNote: $("monthSummaryNote")
+  };
+
+  var numFmt = new Intl.NumberFormat("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var monthFmt = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric" });
+  var dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  var OWNER_CLASS = { "anita dd": "owner-emerald", "akriti dd": "owner-violet", "yousuf": "owner-amber" };
+  var OWNER_DOT = { "anita dd": "dot-emerald", "akriti dd": "dot-violet", "yousuf": "dot-amber" };
+  var PAY_CLASS = { "Bank": "pay-bank", "Cash": "pay-cash", "Cheque": "pay-cheque", "Khalti": "pay-khalti", "eSewa": "pay-esewa", "Other": "pay-other" };
+
+  var activeTab = "amounts";
+  var records = [];
+  var editingId = null;
+  var sortState = { key: null, dir: 1 };
+  var lastOwner = BASE_OWNERS[0];
+  var lastMonth = currentMonth();
+  var sales = [];
+  var saleEditingId = null;
+  var saleSort = { key: null, dir: 1 };
+  var lastSaleMonth = currentNepaliMonth();
+  var lastPayment = "Bank";
+  var toastTimer = null;
+
+  function currentMonth(){
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+  }
+  function currentNepaliMonth(){
+    var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+    if (m === 1) return day >= 16 ? "Magh" : "Poush";
+    if (m === 2) return day >= 14 ? "Falgun" : "Magh";
+    if (m === 3) return day >= 15 ? "Chaitra" : "Falgun";
+    if (m === 4) return day >= 14 ? "Baisakh" : "Chaitra";
+    if (m === 5) return day >= 15 ? "Jestha" : "Baisakh";
+    if (m === 6) return day >= 15 ? "Ashadh" : "Jestha";
+    if (m === 7) return day >= 16 ? "Shrawan" : "Ashadh";
+    if (m === 8) return day >= 17 ? "Bhadra" : "Shrawan";
+    if (m === 9) return day >= 17 ? "Ashoj" : "Bhadra";
+    if (m === 10) return day >= 18 ? "Kartik" : "Ashoj";
+    if (m === 11) return day >= 17 ? "Mangsir" : "Kartik";
+    return day >= 17 ? "Poush" : "Mangsir";
+  }
+  function todayISO(){
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function uid(){
+    if (window.crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+    return "r-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 9);
+  }
+  function money(n){ return "Rs " + numFmt.format(Number(n) || 0); }
+  function esc(value){
+    return String(value).replace(/[&<>"']/g, function(c){
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function monthLabel(ym){
+    var parts = String(ym).split("-");
+    var y = Number(parts[0]), m = Number(parts[1]);
+    if (!y || !m) return ym;
+    return monthFmt.format(new Date(y, m - 1, 1));
+  }
+  function dateLabel(iso){
+    if (!iso) return "—";
+    var p = String(iso).split("-");
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return isNaN(d.getTime()) ? iso : dateFmt.format(d);
+  }
+  function ownerClass(name){ return OWNER_CLASS[String(name).trim().toLowerCase()] || "owner-gray"; }
+  function ownerDot(name){ return OWNER_DOT[String(name).trim().toLowerCase()] || "dot-gray"; }
+  function payClass(name){ return PAY_CLASS[name] || "pay-other"; }
+  function round2(n){ return Math.round((Number(n) + Number.EPSILON) * 100) / 100; }
+  function isCompleted(r){ return r.status !== "cancelled"; }
+  function isCancelled(r){ return r.status === "cancelled"; }
+
+  function parseAmount(raw){
+    var cleaned = String(raw).replace(/[^0-9.\-]/g, "");
+    if (!cleaned || cleaned === "." || cleaned === "-") return NaN;
+    var n = Number(cleaned);
+    return Number.isFinite(n) ? n : NaN;
+  }
+  function toNumber(value, fallback){
+    if (typeof value === "number" && Number.isFinite(value)) return value;
+    if (value === null || value === undefined || value === "") return fallback;
+    var n = parseAmount(value);
+    return Number.isFinite(n) ? n : fallback;
+  }
+  function sumField(list, key){
+    return list.reduce(function(s, r){ return s + (Number(r[key]) || 0); }, 0);
+  }
+
+  /* ---------- Shared UI helpers ---------- */
+
+  function toast(message, options){
+    options = options || {};
+    el.toast.textContent = "";
+    var span = document.createElement("span");
+    span.textContent = message;
+    el.toast.appendChild(span);
+
+    if (options.actionLabel && typeof options.onAction === "function") {
+      var action = document.createElement("button");
+      action.type = "button";
+      action.className = "toast-action";
+      action.textContent = options.actionLabel;
+      action.addEventListener("click", function(){
+        hideToast();
+        options.onAction();
+      });
+      el.toast.appendChild(action);
+    }
+
+    clearTimeout(toastTimer);
+    el.toast.classList.add("show");
+    toastTimer = setTimeout(hideToast, 7000);
+  }
+  function hideToast(){
+    el.toast.classList.remove("show");
+    clearTimeout(toastTimer);
+  }
+  function download(filename, content, mime){
+    var blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  }
+  function csvCell(value){
+    var s = String(value);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  /* ---------- Amounts register ---------- */
+
+  function buildSeed(){
+    var ym = currentMonth();
+    var now = Date.now();
+    return SEED_AMOUNTS.map(function(row, i){
+      return {
+        id: uid(),
+        company: row[0],
+        amount: row[1],
+        owner: row[2],
+        month: ym,
+        createdAt: new Date(now + i).toISOString()
+      };
+    });
+  }
+
+  function normalizeRecord(r){
+    if (!r || typeof r !== "object") return null;
+    var company = String(r.company == null ? "" : r.company).trim();
+    var owner = String(r.owner == null ? "" : r.owner).trim();
+    var amount = typeof r.amount === "number" ? r.amount : parseAmount(r.amount);
+    var month = String(r.month == null ? "" : r.month);
+    if (!company || !owner || !Number.isFinite(amount) || !/^\d{4}-\d{2}$/.test(month)) return null;
+    return {
+      id: typeof r.id === "string" && r.id ? r.id : uid(),
+      company: company,
+      owner: owner,
+      amount: round2(amount),
+      month: month,
+      createdAt: typeof r.createdAt === "string" && r.createdAt ? r.createdAt : new Date().toISOString()
+    };
+  }
+
+  function loadRecords(){
+    var raw;
+    try { raw = localStorage.getItem(AMOUNTS_KEY); } catch (e) { return buildSeed(); }
+    if (raw === null) return buildSeed();
+    try {
+      var parsed = JSON.parse(raw);
+      var list = Array.isArray(parsed) ? parsed : (parsed && parsed.records);
+      if (!Array.isArray(list)) return [];
+      return list.map(normalizeRecord).filter(Boolean);
+    } catch (e) { return []; }
+  }
+
+  function saveRecords(){
+    try {
+      localStorage.setItem(AMOUNTS_KEY, JSON.stringify({ app: "company-amounts", version: 1, records: records }));
+    } catch (e) {
+      toast("Could not save — browser storage is full or blocked.");
+    }
+  }
+
+  function ownerSet(){
+    var map = {};
+    BASE_OWNERS.forEach(function(o){ map[o] = true; });
+    records.forEach(function(r){ map[r.owner] = true; });
+    return Object.keys(map).sort(function(a, b){
+      var ia = BASE_OWNERS.indexOf(a), ib = BASE_OWNERS.indexOf(b);
+      if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      return a.localeCompare(b);
+    });
+  }
+
+  function getFilters(){
+    return {
+      q: el.search.value.trim().toLowerCase(),
+      owner: el.filterOwner.value,
+      month: el.filterMonth.value
+    };
+  }
+  function getFiltered(){
+    var f = getFilters();
+    return records.filter(function(r){
+      if (f.q && r.company.toLowerCase().indexOf(f.q) === -1 && r.owner.toLowerCase().indexOf(f.q) === -1) return false;
+      if (f.owner && r.owner !== f.owner) return false;
+      if (f.month && r.month !== f.month) return false;
+      return true;
+    });
+  }
+  function sortList(list){
+    var copy = list.slice();
+    if (!sortState.key) return copy;
+    copy.sort(function(a, b){
+      var av = a[sortState.key], bv = b[sortState.key];
+      var cmp;
+      if (sortState.key === "amount") cmp = av - bv;
+      else cmp = String(av).localeCompare(String(bv), undefined, { sensitivity: "base" });
+      if (cmp === 0) cmp = a.createdAt.localeCompare(b.createdAt);
+      return cmp * sortState.dir;
+    });
+    return copy;
+  }
+
+  function toggleCustomOwner(){
+    var isCustom = el.owner.value === "__custom";
+    el.ownerCustom.classList.toggle("hidden", !isCustom);
+    if (isCustom) el.ownerCustom.focus();
+  }
+  function renderFormOwners(preferred){
+    var owners = ownerSet();
+    var current = preferred || (el.owner.value === "__custom" ? "" : el.owner.value);
+    var html = owners.map(function(o){
+      return '<option value="' + esc(o) + '">' + esc(o) + "</option>";
+    }).join("");
+    html += '<option value="__custom">Other…</option>';
+    el.owner.innerHTML = html;
+    if (current && owners.indexOf(current) !== -1) el.owner.value = current;
+    else if (owners.indexOf(el.owner.value) === -1) el.owner.value = owners[0] || "__custom";
+    toggleCustomOwner();
+  }
+  function renderFilterOptions(){
+    var owners = ownerSet();
+    var currentOwner = el.filterOwner.value;
+    el.filterOwner.innerHTML = '<option value="">All owners</option>' + owners.map(function(o){
+      return '<option value="' + esc(o) + '">' + esc(o) + "</option>";
+    }).join("");
+    if (owners.indexOf(currentOwner) !== -1) el.filterOwner.value = currentOwner;
+    else el.filterOwner.value = "";
+
+    var months = {};
+    records.forEach(function(r){ months[r.month] = true; });
+    var monthList = Object.keys(months).sort().reverse();
+    var currentMonthFilter = el.filterMonth.value;
+    el.filterMonth.innerHTML = '<option value="">All months</option>' + monthList.map(function(m){
+      return '<option value="' + esc(m) + '">' + esc(monthLabel(m)) + "</option>";
+    }).join("");
+    if (monthList.indexOf(currentMonthFilter) !== -1) el.filterMonth.value = currentMonthFilter;
+    else el.filterMonth.value = "";
+  }
+
+  function renderStats(){
+    var list = getFiltered();
+    var total = list.reduce(function(sum, r){ return sum + r.amount; }, 0);
+    var owners = ownerSet();
+    var html = "";
+
+    html += '<article class="stat highlight">' +
+      '<p class="stat-label"><span class="dot dot-emerald"></span>Grand total</p>' +
+      '<p class="stat-value" title="' + esc(money(total)) + '">' + esc(money(total)) + "</p>" +
+      '<p class="stat-sub">' + list.length + (list.length === 1 ? " record" : " records") + " in current view</p>" +
+      "</article>";
+
+    html += '<article class="stat">' +
+      '<p class="stat-label"><span class="dot dot-gray"></span>Records</p>' +
+      '<p class="stat-value">' + list.length + "</p>" +
+      '<p class="stat-sub">of ' + records.length + " saved</p>" +
+      "</article>";
+
+    owners.forEach(function(owner){
+      var rows = list.filter(function(r){ return r.owner === owner; });
+      var sum = rows.reduce(function(s, r){ return s + r.amount; }, 0);
+      html += '<article class="stat">' +
+        '<p class="stat-label"><span class="dot ' + ownerDot(owner) + '"></span>' + esc(owner) + "</p>" +
+        '<p class="stat-value" title="' + esc(money(sum)) + '">' + esc(money(sum)) + "</p>" +
+        '<p class="stat-sub">' + rows.length + (rows.length === 1 ? " record" : " records") + "</p>" +
+        "</article>";
+    });
+
+    el.stats.innerHTML = html;
+  }
+
+  function actionButtons(name, id){
+    return '<div class="row-actions">' +
+      '<button class="icon-btn" type="button" data-act="edit" title="Edit" aria-label="Edit ' + esc(name) + '">' + ICON_EDIT + "</button>" +
+      '<button class="icon-btn del" type="button" data-act="delete" title="Delete" aria-label="Delete ' + esc(name) + '">' + ICON_TRASH + "</button>" +
+      "</div>";
+  }
+
+  function renderTable(){
+    var list = sortList(getFiltered());
+    var total = list.reduce(function(s, r){ return s + r.amount; }, 0);
+
+    el.showing.textContent = String(list.length);
+
+    el.tbody.innerHTML = list.map(function(r){
+      return "<tr data-id=\"" + esc(r.id) + "\">" +
+        '<td class="company" data-month="' + esc(monthLabel(r.month)) + '">' + esc(r.company) + "</td>" +
+        '<td><span class="pill ' + ownerClass(r.owner) + '">' + esc(r.owner) + "</span></td>" +
+        '<td class="num">' + numFmt.format(r.amount) + "</td>" +
+        '<td class="month-cell">' + esc(monthLabel(r.month)) + "</td>" +
+        "<td>" + actionButtons(r.company, r.id) + "</td>" +
+      "</tr>";
+    }).join("");
+
+    el.emptyState.classList.toggle("hidden", list.length !== 0);
+
+    el.tableFoot.innerHTML = "<span>" + list.length + " of " + records.length + " records</span>" +
+      '<span>Total <strong>' + esc(money(total)) + "</strong></span>";
+
+    Array.prototype.forEach.call(document.querySelectorAll("#recordsTable th.sortable"), function(th){
+      th.classList.remove("sorted-asc", "sorted-desc");
+      if (th.getAttribute("data-sort") === sortState.key) {
+        th.classList.add(sortState.dir === 1 ? "sorted-asc" : "sorted-desc");
+      }
+    });
+  }
+
+  function renderAll(){
+    renderFilterOptions();
+    renderStats();
+    renderTable();
+  }
+
+  function resetForm(preferredOwner, preferredMonth){
+    editingId = null;
+    el.form.reset();
+    el.ownerCustom.classList.add("hidden");
+    renderFormOwners(preferredOwner || lastOwner);
+    el.month.value = preferredMonth || lastMonth;
+    el.btnSave.textContent = "Add record";
+    el.formTitle.textContent = "Record an amount";
+    el.btnCancelEdit.classList.add("hidden");
+  }
+
+  function startEdit(id){
+    var rec = records.filter(function(r){ return r.id === id; })[0];
+    if (!rec) return;
+    editingId = id;
+    el.company.value = rec.company;
+    el.amount.value = numFmt.format(rec.amount);
+    renderFormOwners(rec.owner);
+    el.owner.value = rec.owner;
+    toggleCustomOwner();
+    el.month.value = rec.month;
+    el.btnSave.textContent = "Update record";
+    el.formTitle.textContent = "Editing record";
+    el.btnCancelEdit.classList.remove("hidden");
+    el.form.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(function(){ el.company.focus(); }, 250);
+  }
+
+  function handleSubmit(event){
+    event.preventDefault();
+
+    var company = el.company.value.trim();
+    var amount = parseAmount(el.amount.value);
+    var owner = el.owner.value === "__custom" ? el.ownerCustom.value.trim() : el.owner.value;
+    var month = el.month.value;
+
+    if (!company) { toast("Enter the company name."); el.company.focus(); return; }
+    if (!Number.isFinite(amount) || amount <= 0) { toast("Enter a valid amount greater than zero."); el.amount.focus(); return; }
+    if (!owner || owner === "__custom") { toast("Choose or type an owner."); el.ownerCustom.focus(); return; }
+    if (!/^\d{4}-\d{2}$/.test(month)) { toast("Choose a month."); el.month.focus(); return; }
+
+    amount = round2(amount);
+    lastOwner = owner;
+    lastMonth = month;
+
+    if (editingId) {
+      var rec = records.filter(function(r){ return r.id === editingId; })[0];
+      if (rec) {
+        rec.company = company;
+        rec.amount = amount;
+        rec.owner = owner;
+        rec.month = month;
+      }
+      saveRecords();
+      resetForm(owner, month);
+      renderAll();
+      toast('Updated "' + company + '".');
+      return;
+    }
+
+    var duplicate = records.filter(function(r){
+      return r.month === month && r.owner.toLowerCase() === owner.toLowerCase() && r.company.toLowerCase() === company.toLowerCase();
+    })[0];
+    if (duplicate) {
+      var proceed = window.confirm('"' + company + '" is already recorded for ' + monthLabel(month) + " under " + owner + " (" + money(duplicate.amount) + ").\n\nAdd another entry anyway?");
+      if (!proceed) { el.amount.focus(); return; }
+    }
+
+    records.unshift({
+      id: uid(),
+      company: company,
+      amount: amount,
+      owner: owner,
+      month: month,
+      createdAt: new Date().toISOString()
+    });
+    saveRecords();
+    resetForm(owner, month);
+    renderAll();
+    renderDatalists();
+    toast('Added "' + company + '" — ' + money(amount) + ".");
+  }
+
+  function deleteRecord(id){
+    var idx = records.findIndex(function(r){ return r.id === id; });
+    if (idx === -1) return;
+    var rec = records[idx];
+    if (!window.confirm('Delete "' + rec.company + '" (' + money(rec.amount) + ", " + rec.owner + ")?")) return;
+
+    records.splice(idx, 1);
+    if (editingId === id) resetForm();
+    saveRecords();
+    renderAll();
+    toast('Deleted "' + rec.company + '".', {
+      actionLabel: "Undo",
+      onAction: function(){
+        records.splice(Math.min(idx, records.length), 0, rec);
+        saveRecords();
+        renderAll();
+        toast("Record restored.");
+      }
+    });
+  }
+
+  function exportAmountsCsv(){
+    var list = sortList(getFiltered());
+    if (!list.length) { toast("Nothing to export in the current view."); return; }
+    var lines = [["Company", "Owner", "Amount (NPR)", "Month"].map(csvCell).join(",")];
+    list.forEach(function(r){
+      lines.push([r.company, r.owner, r.amount.toFixed(2), r.month].map(csvCell).join(","));
+    });
+    download("company-amounts-" + todayISO() + ".csv", "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8");
+    toast("Exported " + list.length + " records to CSV.");
+  }
+
+  /* ---------- Sales register ---------- */
+
+  function buildSalesSeed(){
+    var now = Date.now();
+    return SEED_SALES.map(function(row, i){
+      return {
+        id: uid(),
+        month: row[0],
+        party: row[1],
+        invoice: row[2],
+        date: row[3],
+        vatNo: row[4],
+        base: row[5],
+        vat: row[6],
+        total: row[7],
+        payment: row[8],
+        status: row[9] || "completed",
+        createdAt: new Date(now + i).toISOString()
+      };
+    });
+  }
+
+  function normalizeSale(r){
+    if (!r || typeof r !== "object") return null;
+    var party = String(r.party == null ? "" : r.party).trim();
+    var month = String(r.month == null ? "" : r.month);
+    var base = toNumber(r.base, NaN);
+    var vat = toNumber(r.vat, NaN);
+    var total = toNumber(r.total, NaN);
+    if (!party || NEPALI_MONTHS.indexOf(month) === -1) return null;
+    if (!Number.isFinite(base) || !Number.isFinite(vat) || !Number.isFinite(total)) return null;
+    var payment = PAYMENTS.indexOf(r.payment) !== -1 ? r.payment : "Other";
+    var date = String(r.date == null ? "" : r.date);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) date = "";
+    return {
+      id: typeof r.id === "string" && r.id ? r.id : uid(),
+      month: month,
+      party: party,
+      invoice: String(r.invoice == null ? "" : r.invoice).trim(),
+      date: date,
+      vatNo: String(r.vatNo == null ? "" : r.vatNo).trim(),
+      base: round2(base),
+      vat: round2(vat),
+      total: round2(total),
+      payment: payment,
+      status: r.status === "cancelled" ? "cancelled" : "completed",
+      createdAt: typeof r.createdAt === "string" && r.createdAt ? r.createdAt : new Date().toISOString()
+    };
+  }
+
+  function loadSales(){
+    var raw;
+    try { raw = localStorage.getItem(SALES_KEY); } catch (e) { return buildSalesSeed(); }
+    if (raw === null) return buildSalesSeed();
+    try {
+      var parsed = JSON.parse(raw);
+      var list = Array.isArray(parsed) ? parsed : (parsed && parsed.records);
+      if (!Array.isArray(list)) return [];
+      return list.map(normalizeSale).filter(Boolean);
+    } catch (e) { return []; }
+  }
+
+  function saveSales(){
+    try {
+      localStorage.setItem(SALES_KEY, JSON.stringify({ app: "yushuu-sales", fy: FY, version: 1, records: sales }));
+    } catch (e) {
+      toast("Could not save — browser storage is full or blocked.");
+    }
+  }
+
+  function saleFilters(){
+    return {
+      q: el.sSearch.value.trim().toLowerCase(),
+      month: el.sFilterMonth.value,
+      payment: el.sFilterPayment.value
+    };
+  }
+  function getSalesFiltered(){
+    var f = saleFilters();
+    return sales.filter(function(r){
+      if (f.q &&
+          r.party.toLowerCase().indexOf(f.q) === -1 &&
+          r.invoice.toLowerCase().indexOf(f.q) === -1 &&
+          r.vatNo.toLowerCase().indexOf(f.q) === -1) return false;
+      if (f.month && r.month !== f.month) return false;
+      if (f.payment && r.payment !== f.payment) return false;
+      return true;
+    });
+  }
+  function saleSortList(list){
+    var copy = list.slice();
+    if (!saleSort.key) return copy;
+    copy.sort(function(a, b){
+      var av = a[saleSort.key], bv = b[saleSort.key], cmp;
+      if (saleSort.key === "total" || saleSort.key === "base" || saleSort.key === "vat") cmp = (Number(av) || 0) - (Number(bv) || 0);
+      else if (saleSort.key === "month") cmp = NEPALI_MONTHS.indexOf(av) - NEPALI_MONTHS.indexOf(bv);
+      else cmp = String(av || "").localeCompare(String(bv || ""), undefined, { sensitivity: "base" });
+      if (cmp === 0) cmp = a.createdAt.localeCompare(b.createdAt);
+      return cmp * saleSort.dir;
+    });
+    return copy;
+  }
+
+  function renderSaleStats(){
+    var list = getSalesFiltered();
+    var done = list.filter(isCompleted);
+    var cancelled = list.length - done.length;
+    var total = sumField(done, "total");
+    var base = sumField(done, "base");
+    var vat = sumField(done, "vat");
+    var scope = el.sFilterMonth.value || "all months";
+
+    var html = "";
+    html += '<article class="stat highlight">' +
+      '<p class="stat-label"><span class="dot dot-emerald"></span>Total sales</p>' +
+      '<p class="stat-value" title="' + esc(money(total)) + '">' + esc(money(total)) + "</p>" +
+      '<p class="stat-sub">' + done.length + (done.length === 1 ? " completed sale" : " completed sales") + " · " + esc(scope) + "</p>" +
+      "</article>";
+    html += '<article class="stat">' +
+      '<p class="stat-label"><span class="dot dot-violet"></span>Without VAT</p>' +
+      '<p class="stat-value" title="' + esc(money(base)) + '">' + esc(money(base)) + "</p>" +
+      '<p class="stat-sub">Taxable income</p>' +
+      "</article>";
+    html += '<article class="stat">' +
+      '<p class="stat-label"><span class="dot dot-amber"></span>VAT collected</p>' +
+      '<p class="stat-value" title="' + esc(money(vat)) + '">' + esc(money(vat)) + "</p>" +
+      '<p class="stat-sub">13% on taxable</p>' +
+      "</article>";
+    html += '<article class="stat">' +
+      '<p class="stat-label"><span class="dot dot-gray"></span>Invoices</p>' +
+      '<p class="stat-value">' + done.length + "</p>" +
+      '<p class="stat-sub">' + (cancelled ? cancelled + " cancelled excluded" : "in current view") + "</p>" +
+      "</article>";
+
+    el.salesStats.innerHTML = html;
+  }
+
+  function renderMonthSummary(){
+    var html = NEPALI_MONTHS.map(function(m){
+      var all = sales.filter(function(r){ return r.month === m; });
+      var done = all.filter(isCompleted);
+      var cancelled = all.length - done.length;
+      var base = sumField(done, "base");
+      var vat = sumField(done, "vat");
+      var total = sumField(done, "total");
+      var selected = el.sFilterMonth.value === m;
+      var empty = done.length === 0;
+      var cls = "summary-row" + (selected ? " is-selected" : "") + (empty ? " empty-month" : "");
+      var detail = empty ? "" : '<span class="sum-detail">' + done.length + " invoices · No VAT " + numFmt.format(base) + " · VAT " + numFmt.format(vat) + "</span>";
+      return '<tr class="' + cls + '" data-month="' + esc(m) + '" tabindex="0" role="button" aria-label="Show ' + esc(m) + ' sales">' +
+        '<td class="sum-month">' + esc(m) + (cancelled ? ' <span class="badge-cancel">' + cancelled + ' cancelled</span>' : "") + detail + "</td>" +
+        '<td class="num">' + done.length + "</td>" +
+        '<td class="num">' + (empty ? "—" : numFmt.format(base)) + "</td>" +
+        '<td class="num">' + (empty ? "—" : numFmt.format(vat)) + "</td>" +
+        '<td class="num">' + (empty ? "—" : numFmt.format(total)) + "</td>" +
+      "</tr>";
+    }).join("");
+
+    var allDone = sales.filter(isCompleted);
+    html += '<tr class="summary-total">' +
+      "<td>FY " + FY + '<span class="sum-detail">' + allDone.length + " invoices · No VAT " + numFmt.format(sumField(allDone, "base")) + " · VAT " + numFmt.format(sumField(allDone, "vat")) + "</span></td>" +
+      '<td class="num">' + allDone.length + "</td>" +
+      '<td class="num">' + numFmt.format(sumField(allDone, "base")) + "</td>" +
+      '<td class="num">' + numFmt.format(sumField(allDone, "vat")) + "</td>" +
+      '<td class="num">' + numFmt.format(sumField(allDone, "total")) + "</td>" +
+    "</tr>";
+
+    el.monthSummaryBody.innerHTML = html;
+
+    var cancelledTotal = sales.filter(isCancelled).length;
+    el.monthSummaryNote.textContent = "Click a month to filter the sales list. Cancelled invoices are excluded from totals." +
+      (cancelledTotal ? " (" + cancelledTotal + " cancelled in FY " + FY + ")" : "");
+  }
+
+  function renderSalesTable(){
+    var list = saleSortList(getSalesFiltered());
+    var done = list.filter(isCompleted);
+    var cancelled = list.length - done.length;
+    var total = sumField(done, "total");
+
+    el.salesShowing.textContent = String(list.length);
+
+    el.salesTbody.innerHTML = list.map(function(r){
+      var cancelled = isCancelled(r);
+      return '<tr data-id="' + esc(r.id) + '" class="' + (cancelled ? "is-cancelled" : "") + '">' +
+        '<td class="s-party">' +
+          '<div class="s-party-name">' + esc(r.party) + (cancelled ? ' <span class="badge-cancel">Cancelled</span>' : "") + "</div>" +
+          '<div class="s-mobile-meta">' + esc(r.month) +
+            (r.invoice ? " · Inv #" + esc(r.invoice) : "") +
+            (r.date ? " · " + esc(dateLabel(r.date)) : "") + "</div>" +
+          '<div class="s-mobile-amounts">No VAT ' + numFmt.format(r.base) + " · VAT " + numFmt.format(r.vat) + "</div>" +
+        "</td>" +
+        '<td class="s-month">' + esc(r.month) + "</td>" +
+        '<td class="s-invoice">' + (r.invoice ? "#" + esc(r.invoice) : "—") + "</td>" +
+        '<td class="s-date">' + esc(dateLabel(r.date)) + "</td>" +
+        '<td class="num s-base">' + numFmt.format(r.base) + "</td>" +
+        '<td class="num s-vat">' + numFmt.format(r.vat) + "</td>" +
+        '<td class="num s-total">' + numFmt.format(r.total) + "</td>" +
+        '<td class="s-pay"><span class="pill ' + payClass(r.payment) + '">' + esc(r.payment) + "</span></td>" +
+        '<td class="s-actions">' + actionButtons(r.party, r.id) + "</td>" +
+      "</tr>";
+    }).join("");
+
+    el.salesEmpty.classList.toggle("hidden", list.length !== 0);
+
+    el.salesFoot.innerHTML = "<span>" + list.length + " of " + sales.length + " sales" +
+      (cancelled ? " · " + cancelled + " cancelled" : "") + "</span>" +
+      '<span>Completed total <strong>' + esc(money(total)) + "</strong></span>";
+
+    Array.prototype.forEach.call(document.querySelectorAll("#salesTable th.sortable"), function(th){
+      th.classList.remove("sorted-asc", "sorted-desc");
+      if (th.getAttribute("data-sort") === saleSort.key) {
+        th.classList.add(saleSort.dir === 1 ? "sorted-asc" : "sorted-desc");
+      }
+    });
+  }
+
+  function renderSalesAll(){
+    renderSaleStats();
+    renderMonthSummary();
+    renderSalesTable();
+  }
+
+  function fillSalesSelections(){
+    var monthOpts = NEPALI_MONTHS.map(function(m){
+      return '<option value="' + esc(m) + '">' + esc(m) + "</option>";
+    }).join("");
+    el.sMonth.innerHTML = monthOpts;
+    el.sFilterMonth.innerHTML = '<option value="">All months</option>' + monthOpts;
+    var payOpts = PAYMENTS.map(function(p){
+      return '<option value="' + esc(p) + '">' + esc(p) + "</option>";
+    }).join("");
+    el.sPayment.innerHTML = payOpts;
+    el.sFilterPayment.innerHTML = '<option value="">All payments</option>' + payOpts;
+  }
+
+  function resetSaleForm(preferredMonth, preferredPayment){
+    saleEditingId = null;
+    el.saleForm.reset();
+    el.sMonth.value = preferredMonth || lastSaleMonth;
+    el.sPayment.value = preferredPayment || lastPayment;
+    el.sStatus.value = "completed";
+    el.btnSaveSale.textContent = "Add sale";
+    el.saleFormTitle.textContent = "Record a sale";
+    el.btnCancelSale.classList.add("hidden");
+  }
+
+  function startSaleEdit(id){
+    var rec = sales.filter(function(r){ return r.id === id; })[0];
+    if (!rec) return;
+    saleEditingId = id;
+    el.sParty.value = rec.party;
+    el.sInvoice.value = rec.invoice;
+    el.sDate.value = rec.date;
+    el.sMonth.value = rec.month;
+    el.sPayment.value = rec.payment;
+    el.sStatus.value = rec.status;
+    el.sVatNo.value = rec.vatNo;
+    el.sBase.value = numFmt.format(rec.base);
+    el.sVat.value = numFmt.format(rec.vat);
+    el.sTotal.value = numFmt.format(rec.total);
+    el.btnSaveSale.textContent = "Update sale";
+    el.saleFormTitle.textContent = "Editing sale";
+    el.btnCancelSale.classList.remove("hidden");
+    el.saleForm.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(function(){ el.sParty.focus(); }, 250);
+  }
+
+  function handleSaleSubmit(event){
+    event.preventDefault();
+
+    var party = el.sParty.value.trim();
+    var month = el.sMonth.value;
+    var invoice = el.sInvoice.value.trim();
+    var date = el.sDate.value;
+    var vatNo = el.sVatNo.value.trim();
+    var payment = el.sPayment.value;
+    var status = el.sStatus.value;
+
+    if (!party) { toast("Enter the party name."); el.sParty.focus(); return; }
+    if (NEPALI_MONTHS.indexOf(month) === -1) { toast("Choose a Nepali month."); el.sMonth.focus(); return; }
+
+    var base = parseAmount(el.sBase.value);
+    var vat = parseAmount(el.sVat.value);
+    var total = parseAmount(el.sTotal.value);
+    base = Number.isFinite(base) ? round2(base) : null;
+    vat = Number.isFinite(vat) ? round2(vat) : null;
+    total = Number.isFinite(total) ? round2(total) : null;
+
+    if (total === null) {
+      if (base === null && vat === null) { toast("Enter the amount."); el.sBase.focus(); return; }
+      base = base === null ? 0 : base;
+      vat = vat === null ? round2(base * 0.13) : vat;
+      total = round2(base + vat);
+    } else if (base === null) {
+      base = round2(total / 1.13);
+      vat = round2(total - base);
+    } else if (vat === null) {
+      vat = round2(total - base);
+    }
+
+    base = round2(base);
+    vat = round2(vat);
+    total = round2(total);
+
+    if (!(total > 0) && !(base > 0)) { toast("Total must be greater than zero."); el.sTotal.focus(); return; }
+    if (base < 0 || vat < 0 || total < 0) { toast("Amounts cannot be negative."); return; }
+    if (PAYMENTS.indexOf(payment) === -1) payment = "Other";
+
+    lastSaleMonth = month;
+    lastPayment = payment;
+
+    if (saleEditingId) {
+      var rec = sales.filter(function(r){ return r.id === saleEditingId; })[0];
+      if (rec) {
+        rec.party = party;
+        rec.month = month;
+        rec.invoice = invoice;
+        rec.date = date;
+        rec.vatNo = vatNo;
+        rec.base = base;
+        rec.vat = vat;
+        rec.total = total;
+        rec.payment = payment;
+        rec.status = status;
+      }
+      saveSales();
+      el.sFilterMonth.value = month;
+      resetSaleForm(month, payment);
+      renderSalesAll();
+      renderDatalists();
+      toast('Updated sale for "' + party + '".');
+      return;
+    }
+
+    if (invoice) {
+      var duplicate = sales.filter(function(r){
+        return r.month === month && r.invoice && r.invoice.toLowerCase() === invoice.toLowerCase();
+      })[0];
+      if (duplicate) {
+        var proceed = window.confirm('Invoice #' + invoice + " is already recorded for " + month + " (" + duplicate.party + ").\n\nAdd another sale anyway?");
+        if (!proceed) { el.sInvoice.focus(); return; }
+      }
+    }
+
+    sales.unshift({
+      id: uid(),
+      month: month,
+      party: party,
+      invoice: invoice,
+      date: date,
+      vatNo: vatNo,
+      base: base,
+      vat: vat,
+      total: total,
+      payment: payment,
+      status: status,
+      createdAt: new Date().toISOString()
+    });
+    saveSales();
+    el.sFilterMonth.value = month;
+    el.sFilterPayment.value = "";
+    resetSaleForm(month, payment);
+    renderSalesAll();
+    renderDatalists();
+    toast('Added sale for "' + party + '" — ' + money(total) + ".");
+  }
+
+  function deleteSale(id){
+    var idx = sales.findIndex(function(r){ return r.id === id; });
+    if (idx === -1) return;
+    var rec = sales[idx];
+    if (!window.confirm('Delete the sale for "' + rec.party + '" (' + money(rec.total) + ", " + rec.month + ")?")) return;
+
+    sales.splice(idx, 1);
+    if (saleEditingId === id) resetSaleForm();
+    saveSales();
+    renderSalesAll();
+    toast('Deleted sale for "' + rec.party + '".', {
+      actionLabel: "Undo",
+      onAction: function(){
+        sales.splice(Math.min(idx, sales.length), 0, rec);
+        saveSales();
+        renderSalesAll();
+        toast("Sale restored.");
+      }
+    });
+  }
+
+  function exportSalesCsv(){
+    var list = saleSortList(getSalesFiltered());
+    if (!list.length) { toast("Nothing to export in the current view."); return; }
+    var lines = [["Month", "Party", "Invoice No", "Date", "VAT No", "Without VAT", "VAT", "Total", "Payment", "Status"].map(csvCell).join(",")];
+    list.forEach(function(r){
+      lines.push([r.month, r.party, r.invoice, r.date, r.vatNo, r.base.toFixed(2), r.vat.toFixed(2), r.total.toFixed(2), r.payment, r.status].map(csvCell).join(","));
+    });
+    var suffix = el.sFilterMonth.value ? el.sFilterMonth.value.toLowerCase() : "all-months";
+    download("yushuu-sales-" + suffix + "-" + todayISO() + ".csv", "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8");
+    toast("Exported " + list.length + " sales to CSV.");
+  }
+
+  /* ---------- Shared persistence ---------- */
+
+  function renderDatalists(){
+    var names = {};
+    records.forEach(function(r){ names[r.company] = true; });
+    sales.forEach(function(s){ names[s.party] = true; });
+    var html = Object.keys(names).sort(function(a, b){ return a.localeCompare(b, undefined, { sensitivity: "base" }); })
+      .map(function(n){ return '<option value="' + esc(n) + '"></option>'; }).join("");
+    el.companyList.innerHTML = html;
+    el.partyList.innerHTML = html;
+  }
+
+  function exportBackup(){
+    var payload = {
+      app: "yushuu-register",
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      amounts: records,
+      sales: sales
+    };
+    download("yushuu-register-backup-" + todayISO() + ".json", JSON.stringify(payload, null, 2), "application/json");
+    toast("Backup file downloaded.");
+  }
+
+  function importBackup(file){
+    var reader = new FileReader();
+    reader.onload = function(){
+      try {
+        var data = JSON.parse(String(reader.result));
+        var amountsList = Array.isArray(data) ? data : (Array.isArray(data.amounts) ? data.amounts : (Array.isArray(data.records) ? data.records : null));
+        var salesList = Array.isArray(data.sales) ? data.sales : null;
+        if (!amountsList && !salesList) throw new Error("No register data found in this file.");
+
+        var normalizedAmounts = amountsList ? amountsList.map(normalizeRecord).filter(Boolean) : null;
+        var normalizedSales = salesList ? salesList.map(normalizeSale).filter(Boolean) : null;
+        if (amountsList && (!normalizedAmounts || !normalizedAmounts.length)) throw new Error("No valid amount records found in this file.");
+        if (salesList && (!normalizedSales || !normalizedSales.length)) throw new Error("No valid sales found in this file.");
+
+        var parts = [];
+        if (normalizedAmounts) parts.push(normalizedAmounts.length + " amount records");
+        if (normalizedSales) parts.push(normalizedSales.length + " sales");
+        var ok = window.confirm("Restore " + parts.join(" and ") + " from this backup?\n\nThis replaces the current data in those registers.");
+        if (!ok) return;
+
+        if (normalizedAmounts) records = normalizedAmounts;
+        if (normalizedSales) sales = normalizedSales;
+        resetForm();
+        resetSaleForm();
+        saveRecords();
+        saveSales();
+        renderAll();
+        renderSalesAll();
+        renderDatalists();
+        toast("Restored " + parts.join(" and ") + ".");
+      } catch (err) {
+        window.alert("Could not read that backup file.\n\n" + err.message);
+      }
+    };
+    reader.onerror = function(){ window.alert("Could not open that file."); };
+    reader.readAsText(file);
+  }
+
+  function resetToSeed(){
+    if (activeTab === "sales") {
+      if (!window.confirm("Replace all " + sales.length + " sales with the " + SEED_SALES.length + " sales from the workbook?")) return;
+      sales = buildSalesSeed();
+      el.sFilterMonth.value = "";
+      el.sFilterPayment.value = "";
+      resetSaleForm(currentNepaliMonth(), lastPayment);
+      saveSales();
+      renderSalesAll();
+      renderDatalists();
+      toast("Restored " + SEED_SALES.length + " sales from the workbook.");
+      return;
+    }
+    if (!window.confirm("Replace all " + records.length + " records with the 22 companies from the Excel sheet?")) return;
+    records = buildSeed();
+    resetForm(BASE_OWNERS[0], currentMonth());
+    saveRecords();
+    renderAll();
+    renderDatalists();
+    toast("Restored the 22 companies from the Excel list.");
+  }
+
+  function clearAll(){
+    if (activeTab === "sales") {
+      if (!sales.length) { toast("There are no sales to clear."); return; }
+      if (!window.confirm("Delete all " + sales.length + " sales? This cannot be undone.")) return;
+      sales = [];
+      resetSaleForm();
+      saveSales();
+      renderSalesAll();
+      renderDatalists();
+      toast("All sales cleared.");
+      return;
+    }
+    if (!records.length) { toast("There are no records to clear."); return; }
+    if (!window.confirm("Delete all " + records.length + " records? This cannot be undone.")) return;
+    records = [];
+    resetForm();
+    saveRecords();
+    renderAll();
+    renderDatalists();
+    toast("All records cleared.");
+  }
+
+  /* ---------- Tabs ---------- */
+
+  function setTab(tab){
+    activeTab = tab;
+    el.tabs.forEach(function(btn){
+      var on = btn.getAttribute("data-panel") === tab;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    el.panelAmounts.classList.toggle("hidden", tab !== "amounts");
+    el.panelSales.classList.toggle("hidden", tab !== "sales");
+    if (tab === "sales") renderSalesAll();
+    else renderAll();
+  }
+
+  function init(){
+    fillSalesSelections();
+    el.month.value = lastMonth;
+    el.sMonth.value = lastSaleMonth;
+    el.sPayment.value = lastPayment;
+
+    records = loadRecords().map(normalizeRecord).filter(Boolean);
+    sales = loadSales().map(normalizeSale).filter(Boolean);
+
+    try {
+      if (localStorage.getItem(AMOUNTS_KEY) === null) saveRecords();
+      if (localStorage.getItem(SALES_KEY) === null) saveSales();
+    } catch (e) { /* storage blocked; keep in-memory */ }
+
+    renderFormOwners(BASE_OWNERS[0]);
+    renderFilterOptions();
+    renderStats();
+    renderTable();
+    renderDatalists();
+    renderSalesAll();
+
+    el.form.addEventListener("submit", handleSubmit);
+    el.owner.addEventListener("change", toggleCustomOwner);
+    el.btnCancelEdit.addEventListener("click", function(){ resetForm(); });
+
+    el.amount.addEventListener("blur", function(){
+      var n = parseAmount(el.amount.value);
+      if (Number.isFinite(n)) el.amount.value = numFmt.format(round2(n));
+    });
+
+    el.tbody.addEventListener("click", function(event){
+      var btn = event.target.closest("button[data-act]");
+      if (!btn) return;
+      var tr = btn.closest("tr");
+      if (!tr) return;
+      var id = tr.getAttribute("data-id");
+      if (btn.getAttribute("data-act") === "edit") startEdit(id);
+      else if (btn.getAttribute("data-act") === "delete") deleteRecord(id);
+    });
+
+    el.search.addEventListener("input", function(){ renderStats(); renderTable(); });
+    el.filterOwner.addEventListener("change", function(){ renderStats(); renderTable(); });
+    el.filterMonth.addEventListener("change", function(){ renderStats(); renderTable(); });
+
+    Array.prototype.forEach.call(document.querySelectorAll("#recordsTable th.sortable"), function(th){
+      th.addEventListener("click", function(){
+        var key = th.getAttribute("data-sort");
+        if (sortState.key === key) sortState.dir = -sortState.dir;
+        else { sortState.key = key; sortState.dir = 1; }
+        renderTable();
+      });
+    });
+
+    el.saleForm.addEventListener("submit", handleSaleSubmit);
+    el.btnCancelSale.addEventListener("click", function(){ resetSaleForm(); });
+
+    el.sBase.addEventListener("input", function(){
+      var base = parseAmount(el.sBase.value);
+      if (!Number.isFinite(base)) return;
+      var vat = round2(base * 0.13);
+      el.sVat.value = String(vat);
+      el.sTotal.value = String(round2(base + vat));
+    });
+    el.sVat.addEventListener("input", function(){
+      var base = parseAmount(el.sBase.value);
+      var vat = parseAmount(el.sVat.value);
+      if (!Number.isFinite(base) || !Number.isFinite(vat)) return;
+      el.sTotal.value = String(round2(base + vat));
+    });
+    el.sTotal.addEventListener("input", function(){
+      var total = parseAmount(el.sTotal.value);
+      if (!Number.isFinite(total) || total <= 0) return;
+      var base = round2(total / 1.13);
+      el.sBase.value = String(base);
+      el.sVat.value = String(round2(total - base));
+    });
+    [el.sBase, el.sVat, el.sTotal].forEach(function(input){
+      input.addEventListener("blur", function(){
+        var n = parseAmount(input.value);
+        if (Number.isFinite(n)) input.value = numFmt.format(round2(n));
+      });
+    });
+
+    el.salesTbody.addEventListener("click", function(event){
+      var btn = event.target.closest("button[data-act]");
+      if (!btn) return;
+      var tr = btn.closest("tr");
+      if (!tr) return;
+      var id = tr.getAttribute("data-id");
+      if (btn.getAttribute("data-act") === "edit") startSaleEdit(id);
+      else if (btn.getAttribute("data-act") === "delete") deleteSale(id);
+    });
+
+    function onSalesFilterChange(){
+      renderSaleStats();
+      renderSalesTable();
+      renderMonthSummary();
+      if (el.sFilterMonth.value) {
+        el.sMonth.value = el.sFilterMonth.value;
+        lastSaleMonth = el.sFilterMonth.value;
+      }
+    }
+    el.sSearch.addEventListener("input", function(){ renderSaleStats(); renderSalesTable(); });
+    el.sFilterMonth.addEventListener("change", onSalesFilterChange);
+    el.sFilterPayment.addEventListener("change", function(){ renderSaleStats(); renderSalesTable(); });
+    $("btnAllMonths").addEventListener("click", function(){
+      el.sFilterMonth.value = "";
+      renderSaleStats();
+      renderSalesTable();
+      renderMonthSummary();
+    });
+
+    el.monthSummaryBody.addEventListener("click", function(event){
+      var row = event.target.closest("tr[data-month]");
+      if (!row) return;
+      el.sFilterMonth.value = row.getAttribute("data-month");
+      onSalesFilterChange();
+    });
+    el.monthSummaryBody.addEventListener("keydown", function(event){
+      if (event.key !== "Enter" && event.key !== " ") return;
+      var row = event.target.closest("tr[data-month]");
+      if (!row) return;
+      event.preventDefault();
+      el.sFilterMonth.value = row.getAttribute("data-month");
+      onSalesFilterChange();
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll("#salesTable th.sortable"), function(th){
+      th.addEventListener("click", function(){
+        var key = th.getAttribute("data-sort");
+        if (saleSort.key === key) saleSort.dir = -saleSort.dir;
+        else { saleSort.key = key; saleSort.dir = 1; }
+        renderSalesTable();
+      });
+    });
+
+    el.tabs.forEach(function(btn){
+      btn.addEventListener("click", function(){ setTab(btn.getAttribute("data-panel")); });
+    });
+
+    $("btnExportCsv").addEventListener("click", exportAmountsCsv);
+    $("btnExportSales").addEventListener("click", exportSalesCsv);
+    $("btnBackup").addEventListener("click", exportBackup);
+    $("btnPrint").addEventListener("click", function(){ window.print(); });
+    $("btnSeed").addEventListener("click", resetToSeed);
+    $("btnClear").addEventListener("click", clearAll);
+    $("btnImport").addEventListener("click", function(){ el.fileInput.click(); });
+    el.fileInput.addEventListener("change", function(){
+      var file = el.fileInput.files && el.fileInput.files[0];
+      if (file) importBackup(file);
+      el.fileInput.value = "";
+    });
+
+    document.addEventListener("keydown", function(e){
+      if (e.key !== "Escape") return;
+      if (activeTab === "sales" && saleEditingId) resetSaleForm();
+      else if (activeTab === "amounts" && editingId) resetForm();
+    });
+  }
+
+  init();
+  if (location.hash === "#sales") setTab("sales");
+})();
+</script>
+</body>
+</html>
